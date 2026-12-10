@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rahim Web Studio — Interactive Web Design &amp; Front-End Craft</title>
+  <meta name="description" content="Rahim Web Studio — Portfolio of Rahim, a 16-year-old web designer and front-end developer with 2 years of experience crafting interactive, premium websites." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Custom studio cursor (desktop pointer only) -->
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
+  <!-- Top Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Rahim Web Studio Home">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span class="brand-text">
+          <span class="brand-name">Rahim</span>
+          <span class="brand-sub">Web Studio</span>
+        </span>
+      </a>
+
+      <div class="nav-slider-shell" id="navSliderShell">
+        <button class="nav-slide-btn" id="navSlideLeft" type="button" aria-label="Slide navigation left" title="Slide left">‹</button>
+        <nav class="nav-links" id="navSlider" aria-label="Primary Navigation">
+          <span class="nav-slider-pill" id="navSliderPill" aria-hidden="true"></span>
+          <a href="#work" class="nav-link">Work</a>
+          <a href="#about" class="nav-link">About</a>
+          <a href="#services" class="nav-link">Services</a>
+          <a href="#estimator" class="nav-link">Estimator</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </nav>
+        <button class="nav-slide-btn" id="navSlideRight" type="button" aria-label="Slide navigation right" title="Slide right">›</button>
+      </div>
+
+      <div class="nav-actions">
+        <button class="icon-btn cmd-trigger" id="cmdTrigger" type="button" aria-label="Open quick command menu" title="Quick Menu (Ctrl+K)">
+          <span class="mono-tag">⌘K</span>
+        </button>
+        <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme" title="Switch Theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <a href="#contact" class="btn btn-sm btn-primary nav-cta">Start a Project</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle mobile menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <a href="#work" class="mobile-link">Selected Work</a>
+      <a href="#about" class="mobile-link">About &amp; Journey</a>
+      <a href="#services" class="mobile-link">Studio Services</a>
+      <a href="#estimator" class="mobile-link">Scope Estimator</a>
+      <a href="#contact" class="mobile-link">Contact Rahim</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-vignette" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-badges reveal">
+            <span class="status-pill">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              Available for New Projects
+            </span>
+            <span class="mono-pill" id="studioClock">Studio Online</span>
+          </div>
+
+          <h1 class="hero-title reveal">
+            Digital craft that feels <span class="serif-italic">effortless</span> &amp; <span class="gradient-text">built to convert.</span>
+          </h1>
+
+          <p class="hero-subtitle reveal">
+            I’m <strong>Rahim</strong> — a <strong>16-year-old</strong> web designer &amp; front-end developer with <strong>2 years of hands-on experience</strong>. Through <strong>Rahim Web Studio</strong>, I design and engineer fast, interactive, and memorable websites for ambitious brands and creators.
+          </p>
+
+          <div class="hero-cta-row reveal">
+            <a href="#work" class="btn btn-primary magnetic" data-magnetic>
+              <span>Explore Selected Work</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7"></path>
+              </svg>
+            </a>
+            <a href="#estimator" class="btn btn-ghost magnetic" data-magnetic>
+              <span>Estimate a Project</span>
+            </a>
+          </div>
+
+          <div class="hero-metrics reveal">
+            <div class="metric-item">
+              <span class="metric-value"><span data-count="2">0</span>+ Yrs</span>
+              <span class="metric-label">Hands-On Experience</span>
+            </div>
+            <div class="metric-divider" aria-hidden="true"></div>
+            <div class="metric-item">
+              <span class="metric-value"><span data-count="16">0</span></span>
+              <span class="metric-label">Age · Next-Gen Builder</span>
+            </div>
+            <div class="metric-divider" aria-hidden="true"></div>
+            <div class="metric-item">
+              <span class="metric-value"><span data-count="18">0</span>+</span>
+              <span class="metric-label">Interactive Builds</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-stage reveal">
+          <div class="studio-card-3d" id="heroTiltCard">
+            <div class="studio-card-glare" aria-hidden="true"></div>
+            <div class="studio-card-top">
+              <div class="window-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="mono-tag">RAHIM_STUDIO // v2.6</span>
+              <span class="live-badge">INTERACTIVE</span>
+            </div>
+            <div class="studio-visual-wrap">
+              <img src="assets/rahim-portrait.jpg" alt="Rahim — Founder of Rahim Web Studio" class="studio-visual-img" />
+              <div class="studio-visual-overlay">
+                <div class="floating-spec">
+                  <span class="spec-kicker">Core Focus</span>
+                  <span class="spec-val">UI Architecture · Motion · Speed</span>
+                </div>
+                <div class="floating-score">
+                  <span class="score-ring">99</span>
+                  <span>Perf Score</span>
+                </div>
+              </div>
+            </div>
+            <div class="studio-card-footer">
+              <div>
+                <span class="footer-kicker">Founder &amp; Lead Builder</span>
+                <p class="footer-name">Rahim · Age 16 · 2 Yrs Experience</p>
+              </div>
+              <button type="button" class="mini-action" id="pulseDemoBtn">
+                Inspect Stack →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kinetic Marquee -->
+      <div class="marquee-wrap" aria-label="Studio capabilities">
+        <div class="marquee-track">
+          <span>UI/UX Architecture</span><span class="dot">✦</span>
+          <span>Interactive Motion</span><span class="dot">✦</span>
+          <span>Responsive Systems</span><span class="dot">✦</span>
+          <span>Landing Pages</span><span class="dot">✦</span>
+          <span>Clean Front-End Code</span><span class="dot">✦</span>
+          <span>Performance Optimization</span><span class="dot">✦</span>
+          <span>Brand Identity</span><span class="dot">✦</span>
+          <!-- Duplicate for seamless loop -->
+          <span>UI/UX Architecture</span><span class="dot">✦</span>
+          <span>Interactive Motion</span><span class="dot">✦</span>
+          <span>Responsive Systems</span><span class="dot">✦</span>
+          <span>Landing Pages</span><span class="dot">✦</span>
+          <span>Clean Front-End Code</span><span class="dot">✦</span>
+          <span>Performance Optimization</span><span class="dot">✦</span>
+          <span>Brand Identity</span><span class="dot">✦</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Work Section -->
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">01 / Selected Work</span>
+            <h2 class="section-title">Crafted interfaces with <span class="serif-italic">measurable impact.</span></h2>
+          </div>
+          <div class="filter-bar" role="tablist" aria-label="Filter projects by category">
+            <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All Work</button>
+            <button class="filter-btn" data-filter="webapp" role="tab" aria-selected="false">Web Apps</button>
+            <button class="filter-btn" data-filter="editorial" role="tab" aria-selected="false">Brand &amp; Editorial</button>
+            <button class="filter-btn" data-filter="interactive" role="tab" aria-selected="false">Interactive 3D</button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <!-- Project 1 -->
+          <article class="project-card reveal" data-category="webapp" data-project="pulsefin" tabindex="0">
+            <div class="project-media">
+              <img src="assets/project-pulse.jpg" alt="PulseFin Analytics dark-mode SaaS dashboard interface" loading="lazy" />
+              <div class="project-hover-pill">Open Case Study ↗</div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-cat">Web App · SaaS UI</span>
+                <span class="project-year">2026</span>
+              </div>
+              <h3 class="project-title">PulseFin Analytics</h3>
+              <p class="project-desc">Real-time financial command dashboard engineered with modular bento cards, micro-charts, and sub-50ms filter transitions.</p>
+              <div class="project-tags">
+                <span>UI System</span><span>Data Viz</span><span>Interactive</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-card reveal" data-category="editorial" data-project="atelier" tabindex="0">
+            <div class="project-media">
+              <img src="assets/project-atelier.jpg" alt="Atelier Nord luxury architectural storefront website" loading="lazy" />
+              <div class="project-hover-pill">Open Case Study ↗</div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-cat">Brand &amp; Editorial</span>
+                <span class="project-year">2026</span>
+              </div>
+              <h3 class="project-title">Atelier Nord Storefront</h3>
+              <p class="project-desc">High-contrast luxury e-commerce concept featuring fluid Swiss typography, tactile product previews, and seamless cart flow.</p>
+              <div class="project-tags">
+                <span>E-Commerce</span><span>Editorial Grid</span><span>Motion</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project-card reveal" data-category="interactive" data-project="synthlab" tabindex="0">
+            <div class="project-media">
+              <img src="assets/project-synth.jpg" alt="SynthLab AI node-based creative developer workspace" loading="lazy" />
+              <div class="project-hover-pill">Open Case Study ↗</div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-cat">Interactive 3D · Dev Tool</span>
+                <span class="project-year">2025</span>
+              </div>
+              <h3 class="project-title">SynthLab Workspace</h3>
+              <p class="project-desc">Futuristic AI node-canvas landing experience with interactive shader previews, keyboard shortcuts, and custom dark chrome.</p>
+              <div class="project-tags">
+                <span>Canvas 2D</span><span>Dev Platform</span><span>UX Craft</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 4: Interactive Code-Built Component Showcase -->
+          <article class="project-card project-card-live reveal" data-category="webapp interactive" data-project="kinetix" tabindex="0">
+            <div class="project-media live-sandbox-preview">
+              <div class="sandbox-ui">
+                <div class="sandbox-bar">
+                  <span></span><span></span><span></span>
+                  <small>kinetix-tokens.css</small>
+                </div>
+                <div class="sandbox-cards">
+                  <div class="mini-stat-box">
+                    <span>Latency</span>
+                    <strong>12ms</strong>
+                  </div>
+                  <div class="mini-stat-box accent">
+                    <span>FPS Lock</span>
+                    <strong>120Hz</strong>
+                  </div>
+                </div>
+                <div class="sandbox-wave">
+                  <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+              <div class="project-hover-pill">Open Case Study ↗</div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-cat">Design System · Motion</span>
+                <span class="project-year">2025</span>
+              </div>
+              <h3 class="project-title">Kinetix UI Kit</h3>
+              <p class="project-desc">Zero-dependency CSS &amp; JavaScript micro-interaction library built inside Rahim Web Studio for rapid high-craft launches.</p>
+              <div class="project-tags">
+                <span>Design Tokens</span><span>Zero Deps</span><span>A11y</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & 2-Year Journey Section -->
+    <section class="section section-alt" id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">02 / About Rahim</span>
+            <h2 class="section-title">Young perspective. <span class="serif-italic">Disciplined craft.</span></h2>
+          </div>
+          <p class="section-lead">
+            Starting at 14 taught me to obsess over the details users actually feel — clarity, speed, rhythm, and responsiveness across every screen.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Profile Card -->
+          <div class="bento-card bento-bio reveal">
+            <div class="bio-header">
+              <img src="assets/rahim-portrait.jpg" alt="Rahim — Founder of Rahim Web Studio" class="avatar-photo" />
+              <div>
+                <h3>Rahim</h3>
+                <p class="bio-role">Founder, Rahim Web Studio · Age 16</p>
+              </div>
+            </div>
+            <p class="bio-copy">
+              With <strong>2 years of dedicated web design and front-end development experience</strong>, I bridge aesthetic taste with clean engineering. I don’t rely on bloated templates — every layout, interaction, and responsive breakpoint is crafted intentionally from the ground up.
+            </p>
+            <div class="bio-highlights">
+              <div class="highlight-chip">
+                <span class="chip-label">Location</span>
+                <span class="chip-val">Remote · Worldwide</span>
+              </div>
+              <div class="highlight-chip">
+                <span class="chip-label">Experience</span>
+                <span class="chip-val">2 Years Active</span>
+              </div>
+              <div class="highlight-chip">
+                <span class="chip-label">Focus</span>
+                <span class="chip-val">Premium Web Craft</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive 2-Year Journey Timeline -->
+          <div class="bento-card bento-timeline reveal">
+            <div class="card-head-row">
+              <span class="mono-tag">JOURNEY_LOG</span>
+              <span class="muted-small">Click a milestone</span>
+            </div>
+            <div class="timeline-tabs" role="tablist" aria-label="2-year journey milestones">
+              <button class="timeline-tab active" data-stage="year1" role="tab" aria-selected="true">Year 1 · Age 14</button>
+              <button class="timeline-tab" data-stage="year2" role="tab" aria-selected="false">Year 2 · Age 15</button>
+              <button class="timeline-tab" data-stage="now" role="tab" aria-selected="false">Now · Age 16</button>
+            </div>
+            <div class="timeline-panel" id="timelinePanel">
+              <h4 id="stageTitle">Foundations &amp; Pixel Precision</h4>
+              <p id="stageDesc">Mastered semantic HTML5, modern CSS Grid/Flexbox, responsive typography, and turning raw ideas into crisp, clean landing pages.</p>
+              <div class="stage-tags" id="stageTags">
+                <span>HTML5 Semantics</span><span>CSS Grid</span><span>Responsive UI</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Skill Matrix -->
+          <div class="bento-card bento-skills reveal">
+            <div class="card-head-row">
+              <span class="mono-tag">CAPABILITY_MATRIX</span>
+              <div class="skill-switch" role="group" aria-label="Switch skill category">
+                <button class="skill-mode-btn active" data-skillmode="engineering">Engineering</button>
+                <button class="skill-mode-btn" data-skillmode="design">Design</button>
+              </div>
+            </div>
+            <div class="skill-bars" id="skillBars">
+              <!-- Populated and animated via JS -->
+            </div>
+          </div>
+
+          <!-- Studio Ethos Card -->
+          <div class="bento-card bento-ethos reveal">
+            <span class="mono-tag">STUDIO_PRINCIPLES</span>
+            <ul class="ethos-list">
+              <li>
+                <strong>01. Speed is a Feature</strong>
+                <span>Lightweight assets, clean DOM, and 60–120fps animations without sluggish bloat.</span>
+              </li>
+              <li>
+                <strong>02. Interactive by Design</strong>
+                <span>Micro-feedback, tactile hovers, and purposeful motion that guides user attention.</span>
+              </li>
+              <li>
+                <strong>03. Mobile-First Polish</strong>
+                <span>Every button, grid, and modal feels native whether on a 4K display or a phone.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">03 / Studio Services</span>
+            <h2 class="section-title">What I build at <span class="serif-italic">Rahim Web Studio.</span></h2>
+          </div>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <div class="service-icon" aria-hidden="true">01</div>
+            <h3>Flagship Brand &amp; Portfolio Sites</h3>
+            <p>Custom-designed editorial websites built to establish authority, tell your story, and stand out instantly from generic templates.</p>
+            <ul class="service-list">
+              <li>Custom visual direction &amp; typography</li>
+              <li>Scroll choreography &amp; micro-interactions</li>
+              <li>SEO metadata &amp; social sharing setup</li>
+            </ul>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-icon" aria-hidden="true">02</div>
+            <h3>High-Converting Product Landing Pages</h3>
+            <p>Sharp, conversion-focused launch pages for SaaS startups, apps, and digital creators with interactive product previews.</p>
+            <ul class="service-list">
+              <li>Hero storytelling &amp; interactive demos</li>
+              <li>Pricing, comparison &amp; estimator widgets</li>
+              <li>Fast static deployment &amp; clean code</li>
+            </ul>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-icon" aria-hidden="true">03</div>
+            <h3>UI Redesigns &amp; Interactive Front-End</h3>
+            <p>Transforming outdated, slow websites into sleek modern interfaces with dark/light theming, accessibility, and responsive polish.</p>
+            <ul class="service-list">
+              <li>Visual &amp; UX audit with clear upgrades</li>
+              <li>Componentized design tokens</li>
+              <li>Cross-browser &amp; mobile refinement</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Project Scope Estimator -->
+    <section class="section section-alt" id="estimator">
+      <div class="container">
+        <div class="estimator-shell reveal">
+          <div class="estimator-controls">
+            <span class="eyebrow">04 / Interactive Studio Tool</span>
+            <h2 class="section-title">Build your project <span class="serif-italic">blueprint.</span></h2>
+            <p class="estimator-intro">Configure your ideal website below to preview an instant timeline and scope recommendation from Rahim Web Studio.</p>
+
+            <div class="est-group">
+              <label class="est-label">1. Project Type</label>
+              <div class="est-options" id="estType">
+                <button type="button" class="est-chip active" data-val="Portfolio / Personal Brand" data-days="5" data-base="350">Portfolio</button>
+                <button type="button" class="est-chip" data-val="SaaS / Product Landing" data-days="7" data-base="550">SaaS Landing</button>
+                <button type="button" class="est-chip" data-val="Full Studio / Business Site" data-days="12" data-base="850">Full Business</button>
+              </div>
+            </div>
+
+            <div class="est-group">
+              <div class="est-label-row">
+                <label class="est-label" for="estPages">2. Number of Pages / Views</label>
+                <span class="mono-tag" id="estPagesVal">3 Pages</span>
+              </div>
+              <input type="range" id="estPages" min="1" max="10" value="3" class="est-slider" />
+            </div>
+
+            <div class="est-group">
+              <label class="est-label">3. Motion &amp; Interactivity Level</label>
+              <div class="est-options" id="estMotion">
+                <button type="button" class="est-chip" data-val="Clean & Subtle" data-days="0" data-mult="1">Clean</button>
+                <button type="button" class="est-chip active" data-val="Interactive Studio" data-days="2" data-mult="1.2">Interactive</button>
+                <button type="button" class="est-chip" data-val="Signature 3D & Canvas" data-days="4" data-mult="1.45">Signature 3D</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="estimator-summary">
+            <div class="summary-header">
+              <span class="mono-tag">LIVE_ESTIMATE</span>
+              <span class="live-badge">INSTANT</span>
+            </div>
+            <div class="summary-price-row">
+              <span class="summary-kicker">Estimated Studio Investment</span>
+              <div class="summary-price" id="estPrice">$540 – $680</div>
+            </div>
+            <div class="summary-meta-grid">
+              <div class="summary-stat">
+                <span>Est. Turnaround</span>
+                <strong id="estTimeline">~9 Days</strong>
+              </div>
+              <div class="summary-stat">
+                <span>Deliverable</span>
+                <strong>Clean Source + Deploy</strong>
+              </div>
+            </div>
+            <div class="summary-breakdown">
+              <p id="estSummaryText">3-page Portfolio / Personal Brand with Interactive Studio motion, responsive breakpoints, and performance tuning.</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-full" id="attachScopeBtn">
+              Attach Scope to Contact Form →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section" id="faq">
+      <div class="container faq-wrap">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">05 / Questions</span>
+            <h2 class="section-title">Good to know before <span class="serif-italic">we start.</span></h2>
+          </div>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item reveal">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span>You’re 16 — how do you handle client communication and deadlines?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a">
+              <p>With 2 years of building real projects, I work with clear milestones, async progress previews, and structured feedback rounds so you always know what’s built and what’s next.</p>
+            </div>
+          </div>
+
+          <div class="faq-item reveal">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span>What technologies does Rahim Web Studio use?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a">
+              <p>I specialize in modern semantic HTML5, modern CSS (Grid, Flexbox, custom properties, fluid typography), and interactive JavaScript (ES6+, Canvas animations, custom UI components) for ultra-fast, maintainable websites.</p>
+            </div>
+          </div>
+
+          <div class="faq-item reveal">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span>Will my website look great on phones and tablets?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a">
+              <p>Yes — every site is engineered mobile-first with fluid spacing, touch-friendly controls, and tested across desktop, tablet, and mobile viewports.</p>
+            </div>
+          </div>
+
+          <div class="faq-item reveal">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span>Can you redesign an existing website instead of starting from scratch?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a">
+              <p>Absolutely. I can audit your current site’s layout, speed, and user flow, then rebuild it into a modern, interactive experience while keeping your brand voice intact.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section section-alt" id="contact">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <span class="eyebrow">06 / Start a Conversation</span>
+            <h2 class="section-title">Let’s build something <span class="serif-italic">unforgettable.</span></h2>
+            <p class="contact-copy">
+              Have a brand, product, or idea ready for a serious upgrade? Send a brief note — I reply personally with next steps and a clear build plan.
+            </p>
+
+            <div class="contact-cards">
+              <div class="contact-card">
+                <span class="mono-tag">DIRECT_EMAIL</span>
+                <div class="copy-row">
+                  <span id="studioEmail">ar1864406@gmail.com</span>
+                  <button type="button" class="copy-btn" id="copyEmailBtn">Copy</button>
+                </div>
+              </div>
+              <div class="contact-card">
+                <span class="mono-tag">INSTAGRAM_PROFILE</span>
+                <div class="copy-row">
+                  <a href="https://www.instagram.com/rahimwebstudio/" target="_blank" rel="noopener noreferrer" class="social-link">@rahimwebstudio</a>
+                  <a href="https://www.instagram.com/rahimwebstudio/" target="_blank" rel="noopener noreferrer" class="copy-btn">Visit ↗</a>
+                </div>
+              </div>
+              <div class="contact-card">
+                <span class="mono-tag">STUDIO_PROFILE</span>
+                <p>Rahim · 16 y/o Web Designer &amp; Developer · 2 Years Experience</p>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form reveal" id="contactForm" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="clientName">Your Name</label>
+                <input type="text" id="clientName" name="name" placeholder="Alex Morgan" required />
+              </div>
+              <div class="field">
+                <label for="clientEmail">Email Address</label>
+                <input type="email" id="clientEmail" name="email" placeholder="alex@company.com" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="projectType">Project Focus</label>
+              <input type="text" id="projectType" name="projectType" placeholder="e.g. Portfolio, SaaS Landing Page, Redesign" />
+            </div>
+
+            <div class="field">
+              <label for="projectMessage">Tell me about your vision</label>
+              <textarea id="projectMessage" name="message" rows="4" placeholder="Share your goals, style inspiration, and ideal launch timeline..." required></textarea>
+            </div>
+
+            <div class="form-footer">
+              <span class="form-status" id="formStatus" role="status" aria-live="polite"></span>
+              <button type="submit" class="btn btn-primary magnetic" data-magnetic>
+                <span>Send Inquiry</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"></path>
+                </svg>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <div>
+          <strong>Rahim Web Studio</strong>
+          <p>Designed &amp; engineered by Rahim (Age 16 · 2 Years Experience).</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#estimator">Estimator</a>
+        <a href="#contact">Contact</a>
+        <a href="https://www.instagram.com/rahimwebstudio/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </div>
+      <div class="footer-right">
+        <span class="mono-tag">© <span id="yearNow">2026</span> RAHIM WEB STUDIO</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Case Study Modal -->
+  <div class="modal-backdrop" id="projectModal" hidden aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Close case study">✕</button>
+      <div class="modal-media-wrap" id="modalMediaWrap">
+        <img id="modalImg" src="" alt="" />
+      </div>
+      <div class="modal-content">
+        <div class="modal-meta">
+          <span class="mono-tag" id="modalCategory">CATEGORY</span>
+          <span class="mono-tag" id="modalYear">2026</span>
+        </div>
+        <h3 id="modalTitle">Project Title</h3>
+        <p class="modal-lead" id="modalLead"></p>
+
+        <div class="modal-columns">
+          <div>
+            <h4>The Challenge</h4>
+            <p id="modalChallenge"></p>
+          </div>
+          <div>
+            <h4>Studio Solution</h4>
+            <p id="modalSolution"></p>
+          </div>
+        </div>
+
+        <div class="modal-metrics" id="modalMetrics"></div>
+        <div class="modal-tags" id="modalTags"></div>
+
+        <div class="modal-actions">
+          <a href="#contact" class="btn btn-primary" id="modalInquireBtn">Build Something Similar →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Command Palette (Ctrl+K / Cmd+K) -->
+  <div class="cmd-backdrop" id="cmdPalette" hidden aria-hidden="true">
+    <div class="cmd-box" role="dialog" aria-modal="true" aria-label="Studio Quick Navigation">
+      <div class="cmd-head">
+        <span class="mono-tag">STUDIO_CMD</span>
+        <input type="text" id="cmdInput" placeholder="Jump to section or run action..." autocomplete="off" />
+        <button type="button" id="cmdClose" class="cmd-esc">ESC</button>
+      </div>
+      <ul class="cmd-list" id="cmdList">
+        <li><button type="button" data-action="goto:#work"><span>Go to Selected Work</span><small>01</small></button></li>
+        <li><button type="button" data-action="goto:#about"><span>Go to About Rahim (16 · 2 Yrs)</span><small>02</small></button></li>
+        <li><button type="button" data-action="goto:#services"><span>Go to Studio Services</span><small>03</small></button></li>
+        <li><button type="button" data-action="goto:#estimator"><span>Open Interactive Scope Estimator</span><small>04</small></button></li>
+        <li><button type="button" data-action="goto:#contact"><span>Start a Project / Contact</span><small>05</small></button></li>
+        <li><button type="button" data-action="theme"><span>Toggle Obsidian Dark / Ivory Light Theme</span><small>THEME</small></button></li>
+        <li><button type="button" data-action="copy-email"><span>Copy Studio Email</span><small>COPY</small></button></li>
+        <li><button type="button" data-action="instagram"><span>Open Instagram (@rahimwebstudio)</span><small>SOCIAL</small></button></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
