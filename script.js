@@ -453,8 +453,8 @@
     function drawCanvas() {
       ctx.clearRect(0, 0, width, height);
       const isLight = htmlEl.getAttribute('data-theme') === 'light';
-      const dotColor = isLight ? 'rgba(184, 124, 30, 0.45)' : 'rgba(229, 184, 105, 0.5)';
-      const lineBase = isLight ? '79, 70, 229' : '165, 180, 252';
+      const dotColor = isLight ? 'rgba(124, 58, 237, 0.45)' : 'rgba(167, 139, 250, 0.55)';
+      const lineBase = isLight ? '124, 58, 237' : '139, 92, 246';
 
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
