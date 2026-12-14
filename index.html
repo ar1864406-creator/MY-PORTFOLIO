@@ -8,9 +8,46 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script>
+    try {
+      var savedTheme = localStorage.getItem('rws_theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        document.documentElement.setAttribute('data-theme', savedTheme);
+      }
+      if (sessionStorage.getItem('rws_boot_seen') === '1') {
+        document.documentElement.classList.add('boot-done');
+      } else {
+        document.documentElement.classList.add('is-booting');
+      }
+    } catch (e) {
+      document.documentElement.classList.add('is-booting');
+    }
+  </script>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- First-Open Boot Loader (1% to 100%) -->
+  <div class="boot-loader" id="bootLoader" role="status" aria-live="polite" aria-label="Loading Rahim Web Studio">
+    <div class="boot-ambient" aria-hidden="true"></div>
+    <div class="boot-inner">
+      <div class="boot-brand">
+        <span class="brand-mark boot-mark" aria-hidden="true">R</span>
+        <div class="boot-brand-copy">
+          <span class="boot-title">Rahim Web Studio</span>
+          <span class="boot-sub" id="bootStage">Initializing studio</span>
+        </div>
+      </div>
+
+      <div class="boot-counter-row">
+        <span class="boot-percent" id="bootPercent">1%</span>
+      </div>
+
+      <div class="boot-track" aria-hidden="true">
+        <div class="boot-fill" id="bootBarFill"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- Custom studio cursor (desktop pointer only) -->
   <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
   <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
@@ -582,6 +619,13 @@
                 <div class="copy-row">
                   <span id="studioEmail">ar1864406@gmail.com</span>
                   <button type="button" class="copy-btn" id="copyEmailBtn">Copy</button>
+                </div>
+              </div>
+              <div class="contact-card">
+                <span class="mono-tag">WHATSAPP_DIRECT</span>
+                <div class="copy-row">
+                  <a href="https://wa.me/923161668423" target="_blank" rel="noopener noreferrer" class="social-link">03161668423</a>
+                  <a href="https://wa.me/923161668423" target="_blank" rel="noopener noreferrer" class="copy-btn">Chat ↗</a>
                 </div>
               </div>
               <div class="contact-card">

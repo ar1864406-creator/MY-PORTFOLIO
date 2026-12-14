@@ -19,8 +19,74 @@
     toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2800);
   }
 
-  // ---------- Theme Toggle ----------
+  // ---------- Theme & First-Open Boot Loader (1% -> 100%) ----------
   const htmlEl = document.documentElement;
+  const bootLoader = $('#bootLoader');
+  const bootPercent = $('#bootPercent');
+  const bootBarFill = $('#bootBarFill');
+  const bootStage = $('#bootStage');
+
+  function finishBootLoader() {
+    if (!bootLoader) return;
+    try {
+      sessionStorage.setItem('rws_boot_seen', '1');
+    } catch (e) {}
+    bootLoader.classList.add('is-exiting');
+    htmlEl.classList.remove('is-booting');
+    setTimeout(() => {
+      htmlEl.classList.add('boot-done');
+      bootLoader.setAttribute('hidden', '');
+      bootLoader.setAttribute('aria-hidden', 'true');
+    }, 460);
+  }
+
+  if (bootLoader && !htmlEl.classList.contains('boot-done')) {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const duration = reduced ? 320 : 1450;
+    const startTime = performance.now();
+    let completed = false;
+
+    const completeOnce = () => {
+      if (completed) return;
+      completed = true;
+      if (bootPercent) bootPercent.textContent = '100%';
+      if (bootBarFill) bootBarFill.style.transform = 'scaleX(1)';
+      if (bootStage) bootStage.textContent = 'Studio ready';
+      setTimeout(finishBootLoader, reduced ? 80 : 200);
+    };
+
+    const tickBoot = (now) => {
+      if (completed) return;
+      const elapsed = now - startTime;
+      const t = Math.min(1, elapsed / duration);
+      // Smooth ease-out-cubic progression from 1% to 100%
+      const eased = 1 - Math.pow(1 - t, 2.4);
+      const pct = Math.max(1, Math.min(100, Math.round(1 + eased * 99)));
+
+      if (bootPercent) bootPercent.textContent = `${pct}%`;
+      if (bootBarFill) bootBarFill.style.transform = `scaleX(${(pct / 100).toFixed(4)})`;
+      if (bootStage) {
+        if (pct < 40) bootStage.textContent = 'Initializing studio';
+        else if (pct < 85) bootStage.textContent = 'Loading craft & assets';
+        else bootStage.textContent = 'Preparing interface';
+      }
+
+      if (t < 1) {
+        requestAnimationFrame(tickBoot);
+      } else {
+        completeOnce();
+      }
+    };
+
+    requestAnimationFrame(tickBoot);
+    // Safety fallback if background tab throttles rAF
+    setTimeout(completeOnce, duration + 900);
+  } else if (bootLoader) {
+    bootLoader.setAttribute('hidden', '');
+    bootLoader.setAttribute('aria-hidden', 'true');
+  }
+
+  // ---------- Theme Toggle ----------
   const themeToggle = $('#themeToggle');
   const savedTheme = localStorage.getItem('rws_theme');
   if (savedTheme === 'light' || savedTheme === 'dark') {
@@ -844,12 +910,14 @@
   }
   $('#copyEmailBtn')?.addEventListener('click', copyStudioEmail);
 
+  const WHATSAPP_NUMBER = '923161668423';
   const contactForm = $('#contactForm');
   const formStatus = $('#formStatus');
   contactForm?.addEventListener('submit', e => {
     e.preventDefault();
     const name = $('#clientName').value.trim();
     const email = $('#clientEmail').value.trim();
+    const projectType = $('#projectType')?.value.trim() || '';
     const msg = $('#projectMessage').value.trim();
 
     if (!name || !email || !email.includes('@') || !msg) {
@@ -858,10 +926,36 @@
       return;
     }
 
+    const lines = [
+      'Hello Rahim! New project inquiry from Rahim Web Studio:',
+      `Name: ${name}`,
+      `Email: ${email}`
+    ];
+    if (projectType) lines.push(`Project Focus: ${projectType}`);
+    lines.push(`Message: ${msg}`);
+
+    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+
+    const waLink = document.createElement('a');
+    waLink.href = whatsappUrl;
+    waLink.target = '_blank';
+    waLink.rel = 'noopener noreferrer';
+    document.body.appendChild(waLink);
+    waLink.click();
+    waLink.remove();
+
     if (formStatus) {
-      formStatus.textContent = `Thanks ${name}! Your brief is ready — Rahim Web Studio will respond shortly.`;
+      formStatus.textContent = `Opening WhatsApp for ${name}… `;
+      const directLink = document.createElement('a');
+      directLink.href = whatsappUrl;
+      directLink.target = '_blank';
+      directLink.rel = 'noopener noreferrer';
+      directLink.className = 'form-status-link';
+      directLink.textContent = 'Open WhatsApp ↗';
+      formStatus.appendChild(directLink);
     }
-    showToast('Inquiry prepared successfully ✦');
+
+    showToast('Opening WhatsApp with your inquiry ✦');
     contactForm.reset();
   });
 
