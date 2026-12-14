@@ -28,24 +28,50 @@
 <body>
   <!-- First-Open Boot Loader (1% to 100%) -->
   <div class="boot-loader" id="bootLoader" role="status" aria-live="polite" aria-label="Loading Rahim Web Studio">
-    <div class="boot-ambient" aria-hidden="true"></div>
-    <div class="boot-inner">
-      <div class="boot-brand">
+    <div class="boot-ambient" aria-hidden="true">
+      <span class="boot-orb boot-orb-a"></span>
+      <span class="boot-orb boot-orb-b"></span>
+    </div>
+    <div class="boot-stage-wrap">
+      <div class="boot-header">
         <span class="brand-mark boot-mark" aria-hidden="true">R</span>
-        <div class="boot-brand-copy">
+        <div class="boot-header-copy">
           <span class="boot-title">Rahim Web Studio</span>
-          <span class="boot-sub" id="bootStage">Initializing studio</span>
+          <span class="boot-tagline">Interactive Web Design &amp; Craft</span>
         </div>
       </div>
 
-      <div class="boot-counter-row">
-        <span class="boot-percent" id="bootPercent">1%</span>
+      <div class="boot-lens" aria-hidden="true">
+        <svg class="boot-ring-svg" viewBox="0 0 200 200">
+          <defs>
+            <linearGradient id="bootRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#7C3AED" />
+              <stop offset="50%" stop-color="#8B5CF6" />
+              <stop offset="100%" stop-color="#C4B5FD" />
+            </linearGradient>
+          </defs>
+          <circle class="boot-ring-track" cx="100" cy="100" r="88" />
+          <circle class="boot-ring-progress" id="bootRingProgress" cx="100" cy="100" r="88" />
+        </svg>
+        <div class="boot-lens-core">
+          <span class="boot-percent" id="bootPercent">1%</span>
+          <span class="boot-stage" id="bootStage">Curating Studio</span>
+        </div>
       </div>
 
-      <div class="boot-track" aria-hidden="true">
-        <div class="boot-fill" id="bootBarFill"></div>
+      <div class="boot-footer">
+        <div class="boot-track" aria-hidden="true">
+          <div class="boot-fill" id="bootBarFill"></div>
+        </div>
       </div>
     </div>
+  </div>
+
+  <!-- Ambient Liquid Refraction Field -->
+  <div class="liquid-ambient" aria-hidden="true">
+    <span class="liquid-blob liquid-blob-1"></span>
+    <span class="liquid-blob liquid-blob-2"></span>
+    <span class="liquid-blob liquid-blob-3"></span>
   </div>
 
   <!-- Custom studio cursor (desktop pointer only) -->

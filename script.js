@@ -25,6 +25,13 @@
   const bootPercent = $('#bootPercent');
   const bootBarFill = $('#bootBarFill');
   const bootStage = $('#bootStage');
+  const bootRingProgress = $('#bootRingProgress');
+  const RING_CIRCUMFERENCE = 2 * Math.PI * 88;
+
+  if (bootRingProgress) {
+    bootRingProgress.style.strokeDasharray = `${RING_CIRCUMFERENCE}`;
+    bootRingProgress.style.strokeDashoffset = `${RING_CIRCUMFERENCE * 0.99}`;
+  }
 
   function finishBootLoader() {
     if (!bootLoader) return;
@@ -37,12 +44,12 @@
       htmlEl.classList.add('boot-done');
       bootLoader.setAttribute('hidden', '');
       bootLoader.setAttribute('aria-hidden', 'true');
-    }, 460);
+    }, 560);
   }
 
   if (bootLoader && !htmlEl.classList.contains('boot-done')) {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const duration = reduced ? 320 : 1450;
+    const duration = reduced ? 320 : 1650;
     const startTime = performance.now();
     let completed = false;
 
@@ -51,24 +58,33 @@
       completed = true;
       if (bootPercent) bootPercent.textContent = '100%';
       if (bootBarFill) bootBarFill.style.transform = 'scaleX(1)';
-      if (bootStage) bootStage.textContent = 'Studio ready';
-      setTimeout(finishBootLoader, reduced ? 80 : 200);
+      if (bootRingProgress) bootRingProgress.style.strokeDashoffset = '0';
+      if (bootStage) bootStage.textContent = 'Welcome';
+      setTimeout(finishBootLoader, reduced ? 80 : 240);
     };
 
     const tickBoot = (now) => {
       if (completed) return;
       const elapsed = now - startTime;
       const t = Math.min(1, elapsed / duration);
-      // Smooth ease-out-cubic progression from 1% to 100%
-      const eased = 1 - Math.pow(1 - t, 2.4);
-      const pct = Math.max(1, Math.min(100, Math.round(1 + eased * 99)));
+      // Smooth ease-in-out curve for luxury pacing from 1% to 100%
+      const eased = t < 0.5
+        ? 4 * t * t * t
+        : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      const pctFloat = 1 + eased * 99;
+      const pct = Math.max(1, Math.min(100, Math.round(pctFloat)));
 
       if (bootPercent) bootPercent.textContent = `${pct}%`;
-      if (bootBarFill) bootBarFill.style.transform = `scaleX(${(pct / 100).toFixed(4)})`;
+      if (bootBarFill) bootBarFill.style.transform = `scaleX(${(pctFloat / 100).toFixed(4)})`;
+      if (bootRingProgress) {
+        const offset = RING_CIRCUMFERENCE * (1 - pctFloat / 100);
+        bootRingProgress.style.strokeDashoffset = `${offset.toFixed(2)}`;
+      }
       if (bootStage) {
-        if (pct < 40) bootStage.textContent = 'Initializing studio';
-        else if (pct < 85) bootStage.textContent = 'Loading craft & assets';
-        else bootStage.textContent = 'Preparing interface';
+        if (pct < 35) bootStage.textContent = 'Curating Studio';
+        else if (pct < 75) bootStage.textContent = 'Refining Motion';
+        else if (pct < 100) bootStage.textContent = 'Almost Ready';
+        else bootStage.textContent = 'Welcome';
       }
 
       if (t < 1) {
